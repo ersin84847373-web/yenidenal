@@ -227,3 +227,9 @@ if (db && document.querySelector('#panel-ilanlarim')) {
   });
   ciz();
 })();
+
+// Stitch'in açılmayan resimleri yerine depoya yüklenen dosyaları kullan
+[['iPhone', 'iphone'], ['MacBook', 'macbook'], ['Fujifilm', 'kamera'], ['Berjer', 'koltuk'], ['Sony', 'kulaklik'],
+ ['Ceket', 'ceket'], ['Bisiklet', 'bisiklet'], ['Kitap', 'kitap'], ['güvenilir', 'kapak']].forEach(([ara, ad]) =>
+  document.querySelectorAll(`img[alt*="${ara}"]`).forEach(img => { img.removeAttribute('srcset'); img.src = ad + '.jpg'; }));
+document.querySelectorAll('button[data-img]').forEach(b => b.remove());
